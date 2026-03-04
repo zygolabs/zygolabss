@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zygolabs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+/* CYBER BOOT ANIMATION */
+body{
+  background:#050510;
+}
+
+@keyframes cyberBoot{
+  0%{
+    opacity:0;
+    transform:scale(1.4);
+    filter:blur(30px);
+  }
+  60%{
+    opacity:1;
+    transform:scale(0.95);
+    filter:blur(5px);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+    filter:blur(0);
+  }
+}
+
+/* GLITCH FLASH */
+.glitch-overlay{
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation:scanMove 0.4s linear infinite;
+  pointer-events:none;
+  z-index:9999;
+  opacity:0.2;
+}
+
+@keyframes scanMove{
+  from{background-position-y:0;}
+  to{background-position-y:4px;}
+}
+
+/* RGB GLITCH EFFECT */
+.glitch{
+  position:relative;
+  animation:glitchAnim 1s infinite alternate;
+}
+
+@keyframes glitchAnim{
+  0%{ text-shadow:2px 0 #00f0ff,-2px 0 #ff00ff;}
+  100%{ text-shadow:-2px 0 #00f0ff,2px 0 #ff00ff;}
+}
+
+/* SECTION FADE SLIDE */
+.fade-up{
+  opacity:0;
+  transform:translateY(80px) scale(0.95);
+  transition:1s cubic-bezier(.1,.7,.1,1);
+}
+
+.fade-up.active{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* GALAXY CANVAS */
+#galaxyCanvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-3;
+}
+
+/* CURSOR GLOW */
+.cursor-glow{
+  position:fixed;
+  width:200px;
+  height:200px;
+  background:radial-gradient(circle,#00f0ff55,transparent 60%);
+  pointer-events:none;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  backdrop-filter:blur(15px);
+  background:rgba(10,10,30,0.6);
+  border-bottom:1px solid #00f0ff33;
+  z-index:100;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:900;
+  color:#00f0ff;
+  letter-spacing:3px;
+  text-shadow:0 0 15px #00f0ff;
+}
+
+.nav-links a{
+  margin:0 20px;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#00f0ff;
+}
+
+.get-started{
+  padding:12px 30px;
+  background:linear-gradient(45deg,#00f0ff,#8a2eff);
+  border:none;
+  border-radius:50px;
+  color:white;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow:0 0 20px #00f0ff;
+  transition:0.3s;
+}
+
+.get-started:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px #00f0ff;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:70px;
+  background:linear-gradient(90deg,#00f0ff,#8a2eff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glowText 3s infinite alternate;
+}
+
+@keyframes glowText{
+  from{text-shadow:0 0 20px #00f0ff;}
+  to{text-shadow:0 0 50px #8a2eff;}
+}
+
+.hero p{
+  margin-top:20px;
+  font-size:18px;
+  opacity:0.7;
+}
+
+/* SLIDER */
+.slider{
+  width:90%;
+  margin:100px auto;
+  overflow:hidden;
+  border-radius:30px;
+  box-shadow:0 0 40px #00f0ff55;
+  perspective:1000px;
+}
+
+.slides{
+  display:flex;
+  transition:transform 1s ease;
+}
+
+.slide{
+  min-width:100%;
+  height:500px;
+  background-size:cover;
+  background-position:center;
+  transform:rotateY(0deg);
+}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:40px;
+  padding:100px 10%;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:40px;
+  transition:0.5s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:rotateY(15deg) rotateX(10deg);
+  box-shadow:0 0 40px #8a2eff;
+}
+
+.card h3{
+  margin-bottom:15px;
+  color:#00f0ff;
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  justify-content:space-around;
+  padding:100px 0;
+  background:#070720;
+}
+
+.stat h2{
+  font-size:40px;
+  color:#00f0ff;
+}
+
+.stat p{
+  opacity:0.6;
+}
+
+/* FOOTER */
+footer{
+  padding:50px;
+  text-align:center;
+  background:#040410;
+  border-top:1px solid #00f0ff33;
+}
+
+footer a{
+  color:#00f0ff;
+  text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+    <div class="glitch-overlay"></div>
+
+<canvas id="galaxyCanvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+  <div class="logo">ZYGOLABS</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Features</a>
+    <a href="#">Labs</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <button class="get-started"id="getStartedBtn">Get Started</button>
+</header>
+
+<section class="hero fade-up">
+
+  <h1>Welcome To The Future</h1>
+  <p style="color:white;">Advanced Facial Anytical Software • Neural Metrics • Looksmaxxin guide</p>
+</section>
+
+<div class="slider fade-up">
+  <div class="slides" id="slides">
+    <div class="slide" style="background-image:url('https://images.totalbeauty.com/uploads/editorial/assets/sean_large_01.png')"></div>
+    <div class="slide" style="background-image:url('https://i.ytimg.com/vi/WptQDNrkZi4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBPVWmCqhnuXVvoesmQJTTLoXKRDA')"></div>
+    <div class="slide" style="background-image:url('https://i.ytimg.com/vi/IKZHe_n19ow/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA_nn8-cTCYk7s5qbJE-nHub9_NoQ')"></div>
+  </div>
+</div>
+
+<section class="features fade-up"style='color:white;'>
+  <div class="card"><h3>Detailed Analysis</h3><p>Next level facial precision.</p></div>
+  <div class="card"><h3>Neural Scoring</h3><p>Advanced metrics beyond human perception.</p></div>
+  <div class="card"><h3>Leaderboard</h3><p>See where you stands in the leaderboard</p></div>
+  <div class="card"><h3>Detailed Looksmaxxing Guide</h3><p>Ascend with your looksmaxxing guide</p></div>
+</section>
+
+<section class="stats"style='color:white;'>
+  <div class="stat"><h2>2K+</h2><p>Users</p></div>
+  <div class="stat"><h2>8000+</h2><p>Scans</p></div>
+  <div class="stat"><h2>92.2%</h2><p>Accuracy</p></div>
+</section>
+
+<footer>
+  © 2026 Zygolabs • <a href="privacy.html">Privacy Policy</a>
+</footer>
+<audio id="bgMusic">
+  <source src="bg.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="clickSound">
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* GALAXY ANIMATION */
+const canvas=document.getElementById("galaxyCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+const getStartedBtn = document.getElementById("getStartedBtn");
+const bgMusic = document.getElementById("bgMusic");
+const clickSound = document.getElementById("clickSound");
+
+getStartedBtn.addEventListener("click", function () {
+
+  // play both sounds
+  bgMusic.play();
+  clickSound.play();
+
+  bgMusic.loop = true;
+
+  // small delay so sound actually starts before redirect
+  setTimeout(() => {
+    window.location.href = "zygolabs.html"; 
+  }, 300);
+
+});
+
+let stars=[];
+for(let i=0;i<200;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2,
+    d:Math.random()*1
+  });
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  stars.forEach(s=>{
+    ctx.moveTo(s.x,s.y);
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2,true);
+  });
+  ctx.fill();
+  moveStars();
+}
+
+function moveStars(){
+  stars.forEach(s=>{
+    s.y+=s.d;
+    if(s.y>canvas.height){
+      s.y=0;
+    }
+  });
+}
+
+setInterval(drawStars,33);
+
+/* CURSOR GLOW */
+document.addEventListener("mousemove",(e)=>{
+  const glow=document.getElementById("cursorGlow");
+  glow.style.left=e.clientX+"px";
+  glow.style.top=e.clientY+"px";
+});
+
+/* SLIDER */
+let index=0;
+const slides=document.getElementById("slides");
+setInterval(()=>{
+  index++;
+  if(index>2) index=0;
+  slides.style.transform=`translateX(-${index*100}%)`;
+},4000);
+/* STAGGER FADE IN */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+},{threshold:0.2});
+
+document.querySelectorAll(".fade-up").forEach(el=>{
+  observer.observe(el);
+});
+
+/* CYBER FLASH BURST */
+window.addEventListener("load",()=>{
+  document.body.style.animation="cyberBoot 1.4s cubic-bezier(.1,.7,.1,1) forwards";
+});
+
+/* RANDOM GLITCH FLICKER */
+setInterval(()=>{
+  document.querySelector(".glitch").style.transform=
+  "translate("+(Math.random()*4-2)+"px,"+(Math.random()*4-2)+"px)";
+},100);
+</script>
+
+</body>
+</html>
